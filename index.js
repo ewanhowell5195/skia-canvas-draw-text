@@ -73,7 +73,7 @@ function fitFontSize(options, fits) {
   if (fits(options.fontSize)) return options.fontSize
   let low = Math.min(options.minFontSize, options.fontSize)
   if (!fits(low)) return low
-  let high = options.fontSize
+  let high = Math.ceil(options.fontSize)
   while (high - low > 1) {
     const mid = Math.floor((low + high) / 2)
     if (fits(mid)) low = mid

@@ -193,6 +193,12 @@ test("maxWidth shrinks the font to the largest size that fits", () => {
   assert.ok(measure("shrink to fit 🎉🎉🎉 please", `${canvas.fontSize + 1}px sans-serif`).width > 300)
 })
 
+test("a fractional fontSize still shrinks to a whole size", () => {
+  const text = "∀(x,y) ∈ ℝ², x ≠"
+  const canvas = drawText(text, { fontSize: 62.875, maxWidth: measure(text, "61.5px sans-serif").width })
+  assert.equal(canvas.fontSize, 61)
+})
+
 test("maxWidth and maxHeight include the shadow and outline", () => {
   const canvas = drawText("fits with its shadow", { fontSize: 60, maxWidth: 300, shadowOffset: [20, 0], outlineWidth: 5 })
   assert.ok(canvas.textWidth + 20 + 10 <= 300)
